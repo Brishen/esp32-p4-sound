@@ -11,7 +11,36 @@ menu "Example Configuration"
         config EXAMPLE_MODE_ECHO
             depends on !EXAMPLE_BSP
             bool "echo"
+        config EXAMPLE_MODE_ANALYSIS
+            depends on !EXAMPLE_BSP
+            bool "analysis"
+        config EXAMPLE_MODE_TONE
+            bool "tone"
     endchoice
+
+    config EXAMPLE_TONE_SAMPLE_RATE
+        int "Tone sample rate (Hz)"
+        depends on EXAMPLE_MODE_TONE
+        range 8000 96000
+        default 48000
+        help
+            Output sample rate when tone mode is selected.
+
+    config EXAMPLE_TONE_FREQUENCY
+        int "Tone frequency (Hz)"
+        depends on EXAMPLE_MODE_TONE
+        range 50 48000
+        default 440
+        help
+            Sine wave tone frequency. Should not exceed half of the sample rate.
+
+    config EXAMPLE_ANALYSIS_SAMPLE_RATE
+        int "Analysis sample rate (Hz)"
+        depends on EXAMPLE_MODE_ANALYSIS
+        range 32000 96000
+        default 48000
+        help
+            Capture sample rate used when analysing microphone intensity.
 
     choice EXAMPLE_SELECT_MIC_GAIN
         prompt "Set MIC gain"
